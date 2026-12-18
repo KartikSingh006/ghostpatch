@@ -9,7 +9,7 @@
 
 GhostPatch is a local-first, Apache-2.0 security orchestrator CLI that runs its built-in scanner alongside **Gitleaks**, **Trivy**, and **Semgrep** in parallel, correlates isolated findings into **multi-step attack chains**, and applies safe local auto-patches for JS/TS projects—without your code ever leaving your machine.
 
-[Website](https://ghostpatch.vercel.app) · [npm](https://www.npmjs.com/package/ghostpatch-cli) · [Issues](https://github.com/KartikSingh006/ghostpatch/issues)
+[Website](https://ghostpatch-ten.vercel.app) · [npm](https://www.npmjs.com/package/ghostpatch-cli) · [Issues](https://github.com/KartikSingh006/ghostpatch/issues)
 
 ---
 
