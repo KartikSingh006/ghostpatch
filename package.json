@@ -1,6 +1,6 @@
 {
   "name": "ghostpatch-cli",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Local-first AI attack-chain detector and auto-patcher CLI",
   "type": "module",
   "bin": {
