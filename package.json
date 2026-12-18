@@ -1,0 +1,40 @@
+{
+  "name": "ghostpatch",
+  "version": "0.1.0",
+  "description": "Local-first AI attack-chain detector and auto-patcher CLI",
+  "type": "module",
+  "bin": {
+    "ghostpatch": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm --clean",
+    "dev": "tsup src/cli.ts --format esm --watch",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "security",
+    "cli",
+    "ai",
+    "static-analysis",
+    "devsecops",
+    "vulnerability-scanner"
+  ],
+  "author": "Kartik Singh",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "ora": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
