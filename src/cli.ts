@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Command } from 'commander';
 import chalk from 'chalk';
 import ora from 'ora';
@@ -32,22 +33,20 @@ export function createProgram(): Command {
     .name('ghostpatch')
     .description('Universal local-first polyglot attack-chain orchestrator and auto-patcher CLI')
     .version('0.1.0')
-    .option('--check-deps', 'Check availability of external engines (gitleaks, trivy, semgrep)')
-    .action((options: { checkDeps?: boolean }) => {
-      if (options.checkDeps) {
-        const statuses = detectExternalEngines();
-        printDepsStatus(statuses);
-        return;
-      }
-      program.help();
-    });
+    .option('--check-deps', 'Check availability of external engines (gitleaks, trivy, semgrep)');
 
   program
-    .command('scan')
+    .command('scan', { isDefault: true })
     .description('Scan a codebase for multi-step attack chains across native and external engines')
     .argument('[path]', 'Path to the file or directory to scan', '.')
     .option('-f, --fix', 'Automatically apply safe local JS/TS security patches', false)
     .action(async (targetPath: string, options: ScanOptions) => {
+      if (program.opts<{ checkDeps?: boolean }>().checkDeps) {
+        const statuses = detectExternalEngines();
+        printDepsStatus(statuses);
+        return;
+      }
+
       const resolvedPath = resolve(process.cwd(), targetPath);
 
       console.log(
@@ -150,9 +149,29 @@ export function createProgram(): Command {
   return program;
 }
 
-const program = createProgram();
-program.parseAsync(process.argv).catch((error: unknown) => {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(chalk.red(`Unexpected error: ${message}`));
-  process.exitCode = 1;
-});
+function isDirectExecution(): boolean {
+  const entry = process.argv[1];
+  if (!entry) {
+    return false;
+  }
+
+  try {
+    const entryRealPath = realpathSync(entry);
+    const currentRealPath = realpathSync(fileURLToPath(import.meta.url));
+    if (process.platform === 'win32') {
+      return entryRealPath.toLowerCase() === currentRealPath.toLowerCase();
+    }
+    return entryRealPath === currentRealPath;
+  } catch {
+    return import.meta.url === pathToFileURL(resolve(entry)).href;
+  }
+}
+
+if (isDirectExecution()) {
+  const program = createProgram();
+  program.parseAsync(process.argv).catch((error: unknown) => {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(chalk.red(`Unexpected error: ${message}`));
+    process.exitCode = 1;
+  });
+}
