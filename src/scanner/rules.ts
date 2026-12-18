@@ -13,7 +13,7 @@ export interface ScanRule {
   patterns: readonly RegExp[];
 }
 
-export const DOCS_BASE_URL = 'https://ghostpatch.vercel.app/fixes';
+export const DOCS_BASE_URL = 'https://ghostpatch-ten.vercel.app/fixes';
 
 export function buildDocsUrl(ruleId: string): string {
   return `${DOCS_BASE_URL}/${ruleId}`;
